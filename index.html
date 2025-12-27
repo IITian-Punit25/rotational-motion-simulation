@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rotational Dynamics Simulation</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Sidebar Controls -->
+        <aside class="sidebar">
+            <div class="header">
+                <h1>Rotational Dynamics</h1>
+                <div class="subtitle">Research Simulation v2.0</div>
+            </div>
+
+            <div class="card">
+                <h2>Parameters</h2>
+                <div class="input-group">
+                    <label for="torque">Torque (τ) [N⋅m]</label>
+                    <input type="number" id="torque" value="10" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label for="moi">Moment of Inertia (I) [kg⋅m²]</label>
+                    <input type="number" id="moi" value="2" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label for="radius">Radius (r) [m]</label>
+                    <input type="number" id="radius" value="1" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label for="timeStep">Time Step (dt) [s]</label>
+                    <input type="number" id="timeStep" value="0.1" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label for="totalTime">Total Time [s]</label>
+                    <input type="number" id="totalTime" value="10" step="1">
+                </div>
+
+                <div class="button-group">
+                    <button id="simulateBtn">Simulate</button>
+                    <button id="pauseBtn">Pause</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Time Control</h2>
+                <div class="input-group">
+                    <label for="jumpTime">Jump to Time [s]</label>
+                    <div style="display: flex; gap: 5px;">
+                        <input type="number" id="jumpTime" placeholder="e.g. 5.0" step="0.1">
+                        <button id="jumpBtn">Go</button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Visualization Area -->
+            <div class="visualization">
+                <canvas id="vizCanvas"></canvas>
+                <div class="viz-overlay">
+                    <span id="currentTime">t: 0.00s</span>
+                    <span id="currentSpeed">ω: 0.00 rad/s</span>
+                    <span id="linearSpeed">v: 0.00 km/hr</span>
+                </div>
+            </div>
+
+            <!-- Charts Grid -->
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h2>Angular Velocity</h2>
+                    <canvas id="velocityChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h2>Angular Position</h2>
+                    <canvas id="positionChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h2>Kinetic Energy</h2>
+                    <canvas id="energyChart"></canvas>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
